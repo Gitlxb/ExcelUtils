@@ -1,4 +1,5 @@
 <template>
+  <el-config-provider :locale="zhCn">
   <el-container class="app-container">
     <!-- 左侧导航 -->
     <el-aside width="220px" class="app-sidebar">
@@ -121,10 +122,12 @@
     <!-- 悬浮AI聊天机器人 -->
     <AiChatBot />
   </el-container>
+  </el-config-provider>
 </template>
 
 <script>
 import axios from 'axios'
+import zhCn from 'element-plus/es/locale/lang/zh-cn'
 import AiChatBot from './components/AiChatBot.vue'
 
 export default {
@@ -132,6 +135,7 @@ export default {
   components: { AiChatBot },
   data() {
     return {
+      zhCn,
       taskDrawerVisible: false,
       taskList: [],
       runningCount: 0,

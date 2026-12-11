@@ -1,8 +1,9 @@
 import { createApp } from 'vue'
-import ElementPlus from 'element-plus'
-import 'element-plus/dist/index.css'
-import zhCn from 'element-plus/dist/locale/zh-cn.mjs'
-import * as ElementPlusIconsVue from '@element-plus/icons-vue'
+import {
+  ArrowDown, ChatDotRound, Close, Delete, DocumentCopy, Download,
+  EditPen, FolderOpened, List, Money, Promotion, Refresh,
+  UploadFilled, User
+} from '@element-plus/icons-vue'
 import axios from 'axios'
 import App from './App.vue'
 import router from './router'
@@ -15,10 +16,14 @@ axios.interceptors.request.use(config => {
 })
 
 const app = createApp(App)
-app.use(ElementPlus, { locale: zhCn })
 app.use(router)
-// 注册所有图标
-for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
+// 按需注册实际用到的图标
+const icons = {
+  ArrowDown, ChatDotRound, Close, Delete, DocumentCopy, Download,
+  EditPen, FolderOpened, List, Money, Promotion, Refresh,
+  UploadFilled, User
+}
+for (const [key, component] of Object.entries(icons)) {
   app.component(key, component)
 }
 app.mount('#app')

@@ -345,7 +345,7 @@ public class CwgjxYuzhiService {
             case NUMERIC: dst.setCellValue(src.getNumericCellValue()); break;
             case BOOLEAN: dst.setCellValue(src.getBooleanCellValue()); break;
             case FORMULA: dst.setCellFormula(src.getCellFormula()); break;
-            default: dst.setCellType(CellType.BLANK); break;
+            default: dst.setBlank(); break;
         }
     }
 

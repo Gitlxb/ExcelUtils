@@ -193,7 +193,6 @@ public class CwKgzSxService {
                     // 所有值转为字符串输出，避免科学计数法
                     String val = ExcelUtils.getCellStringValue(srcCell);
                     destCell.setCellValue(val);
-                    destCell.setCellType(CellType.STRING);
                 }
             }
         }

@@ -167,7 +167,6 @@ public class CwGysQzyService {
                 for (int c = 0; c < rowData.size(); c++) {
                     Cell cell = outRow.createCell(c);
                     cell.setCellValue(rowData.get(c) != null ? rowData.get(c) : "");
-                    cell.setCellType(CellType.STRING);
                 }
             }
 

@@ -1,45 +1,44 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
+// 路由懒加载：各页面组件拆分为独立 chunk，首屏只加载当前页
 // ===== General =====
-import CfBiaogeLi from '../components/general/CfBiaogeLi.vue'
-import CfDuogeWenj from '../components/general/CfDuogeWenj.vue'
-import NcengjiwenjjFzzt from '../components/general/NcengjiwenjjFzzt.vue'
-import BiaogegesiZh from '../components/general/BiaogegesiZh.vue'
-import ZhPdfExcel from '../components/general/ZhPdfExcel.vue'
+const CfBiaogeLi = () => import(/* webpackChunkName: "general" */ '../components/general/CfBiaogeLi.vue')
+const CfDuogeWenj = () => import(/* webpackChunkName: "general" */ '../components/general/CfDuogeWenj.vue')
+const NcengjiwenjjFzzt = () => import(/* webpackChunkName: "general" */ '../components/general/NcengjiwenjjFzzt.vue')
+const BiaogegesiZh = () => import(/* webpackChunkName: "general" */ '../components/general/BiaogegesiZh.vue')
+const ZhPdfExcel = () => import(/* webpackChunkName: "general" */ '../components/general/ZhPdfExcel.vue')
 
 // ===== Finance =====
-import CwKgzSx from '../components/finance/CwKgzSx.vue'
-import CwGysQzy from '../components/finance/CwGysQzy.vue'
-import CwYhlsZyxg from '../components/finance/CwYhlsZyxg.vue'
-import PlCfPizhu from '../components/finance/PlCfPizhu.vue'
-import CwYzpzPmh from '../components/finance/CwYzpzPmh.vue'
+const CwKgzSx = () => import(/* webpackChunkName: "finance" */ '../components/finance/CwKgzSx.vue')
+const CwGysQzy = () => import(/* webpackChunkName: "finance" */ '../components/finance/CwGysQzy.vue')
+const CwYhlsZyxg = () => import(/* webpackChunkName: "finance" */ '../components/finance/CwYhlsZyxg.vue')
+const PlCfPizhu = () => import(/* webpackChunkName: "finance" */ '../components/finance/PlCfPizhu.vue')
+const CwYzpzPmh = () => import(/* webpackChunkName: "finance" */ '../components/finance/CwYzpzPmh.vue')
+const Hbgs = () => import(/* webpackChunkName: "finance" */ '../components/finance/Hbgs.vue')
 
 // ===== Finance - cwgjx =====
-import CwgjxYuzhi from '../components/finance/cwgjx/CwgjxYuzhi.vue'
-import CwgjxBijiao from '../components/finance/cwgjx/CwgjxBijiao.vue'
-import CwgjxBxcf from '../components/finance/cwgjx/CwgjxBxcf.vue'
-import CwgjxDgfCf from '../components/finance/cwgjx/CwgjxDgfCf.vue'
+const CwgjxYuzhi = () => import(/* webpackChunkName: "cwgjx" */ '../components/finance/cwgjx/CwgjxYuzhi.vue')
+const CwgjxBijiao = () => import(/* webpackChunkName: "cwgjx" */ '../components/finance/cwgjx/CwgjxBijiao.vue')
+const CwgjxBxcf = () => import(/* webpackChunkName: "cwgjx" */ '../components/finance/cwgjx/CwgjxBxcf.vue')
+const CwgjxDgfCf = () => import(/* webpackChunkName: "cwgjx" */ '../components/finance/cwgjx/CwgjxDgfCf.vue')
 
 // ===== Finance - cxm =====
-import HsHuizongCxm from '../components/finance/cxm/HsHuizongCxm.vue'
-import HsHuizongCxmChecker from '../components/finance/cxm/HsHuizongCxmChecker.vue'
-
-// ===== Finance - hbgs =====
-import Hbgs from '../components/finance/Hbgs.vue'
+const HsHuizongCxm = () => import(/* webpackChunkName: "cxm" */ '../components/finance/cxm/HsHuizongCxm.vue')
+const HsHuizongCxmChecker = () => import(/* webpackChunkName: "cxm" */ '../components/finance/cxm/HsHuizongCxmChecker.vue')
 
 // ===== Finance - jxkh =====
-import JxkhSjpp from '../components/finance/jxkh/JxkhSjpp.vue'
-import JxkhWgl from '../components/finance/jxkh/JxkhWgl.vue'
-import JxkhHbbg from '../components/finance/jxkh/JxkhHbbg.vue'
-import JxkhTenure from '../components/finance/jxkh/JxkhTenure.vue'
+const JxkhSjpp = () => import(/* webpackChunkName: "jxkh" */ '../components/finance/jxkh/JxkhSjpp.vue')
+const JxkhWgl = () => import(/* webpackChunkName: "jxkh" */ '../components/finance/jxkh/JxkhWgl.vue')
+const JxkhHbbg = () => import(/* webpackChunkName: "jxkh" */ '../components/finance/jxkh/JxkhHbbg.vue')
+const JxkhTenure = () => import(/* webpackChunkName: "jxkh" */ '../components/finance/jxkh/JxkhTenure.vue')
 
 // ===== HR =====
-import CfDuogeWenjZz from '../components/hr/CfDuogeWenjZz.vue'
-import CfZdnrfyqNrcsWsx from '../components/hr/CfZdnrfyqNrcsWsx.vue'
-import HrGzbcfSplit from '../components/hr/hyp/HrGzbcfSplit.vue'
-import CfXxjHyp from '../components/hr/hyp/CfXxjHyp.vue'
-import HrWordMerge from '../components/hr/hyp/HrWordMerge.vue'
-import HrGzbPipei from '../components/hr/HrGzbPipei.vue'
+const CfDuogeWenjZz = () => import(/* webpackChunkName: "hr" */ '../components/hr/CfDuogeWenjZz.vue')
+const CfZdnrfyqNrcsWsx = () => import(/* webpackChunkName: "hr" */ '../components/hr/CfZdnrfyqNrcsWsx.vue')
+const HrGzbPipei = () => import(/* webpackChunkName: "hr" */ '../components/hr/HrGzbPipei.vue')
+const HrGzbcfSplit = () => import(/* webpackChunkName: "hr-hyp" */ '../components/hr/hyp/HrGzbcfSplit.vue')
+const CfXxjHyp = () => import(/* webpackChunkName: "hr-hyp" */ '../components/hr/hyp/CfXxjHyp.vue')
+const HrWordMerge = () => import(/* webpackChunkName: "hr-hyp" */ '../components/hr/hyp/HrWordMerge.vue')
 
 const routes = [
   // 主页（企业宣传页）已移除；根路径直接进入"拆成多个工作表"

@@ -847,7 +847,7 @@ public class CwYzpzPmhService {
                         // 基于原样式创建新样式，只改字体颜色
                         CellStyle newStyle = wb.createCellStyle();
                         newStyle.cloneStyleFrom(oldStyle);
-                        Font oldFont = wb.getFontAt(oldStyle.getFontIndexAsInt());
+                        Font oldFont = wb.getFontAt(oldStyle.getFontIndex());
                         Font redFont = wb.createFont();
                         redFont.setFontName(oldFont.getFontName());
                         redFont.setFontHeight(oldFont.getFontHeight());

@@ -555,7 +555,7 @@ public class HrGzbPipeiService {
             if (cell == null) continue;
 
             CellStyle oldStyle = cell.getCellStyle();
-            Font oldFont = wb.getFontAt(oldStyle.getFontIndexAsInt());
+            Font oldFont = wb.getFontAt(oldStyle.getFontIndex());
             Font newFont = wb.createFont();
             newFont.setFontName(oldFont.getFontName());
             newFont.setFontHeightInPoints(oldFont.getFontHeightInPoints());

@@ -182,10 +182,6 @@ public class CfZdnrfyqNrcsWsxService {
                                 if (srcCell != null) {
                                     String val = ExcelUtils.getCellStringValue(srcCell);
                                     destCell.setCellValue(val);
-                                    // 长数字文本保护
-                                    if (val != null && val.matches("\\d{11,}")) {
-                                        destCell.setCellType(CellType.STRING);
-                                    }
                                 }
                             }
                         }

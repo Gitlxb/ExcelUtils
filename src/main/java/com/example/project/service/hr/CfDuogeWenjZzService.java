@@ -132,10 +132,6 @@ public class CfDuogeWenjZzService {
                                     // 检测是否为日期格式，统一为 YYYY-MM-DD
                                     val = formatDateString(val);
                                     destCell.setCellValue(val);
-                                    // 长数字（10位以上）设为文本格式
-                                    if (val != null && val.matches("\\d{11,}")) {
-                                        destCell.setCellType(CellType.STRING);
-                                    }
                                 }
                             }
                         }

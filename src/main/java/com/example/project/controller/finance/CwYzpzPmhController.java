@@ -288,6 +288,7 @@ public class CwYzpzPmhController extends FinanceBaseController {
      * 将多个步骤合并为一个接口调用，前端只需点击一次【核对】按钮
      * @deprecated 已被 prepare-and-check 取代，保留以兼容旧前端
      */
+    @Deprecated
     @PostMapping("/yzpz/check")
     public Map<String, Object> yzpzCheck(
             @RequestParam("file") MultipartFile file,

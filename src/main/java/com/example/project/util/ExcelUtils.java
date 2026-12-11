@@ -204,7 +204,7 @@ public class ExcelUtils {
                 targetCell.setCellFormula(sourceCell.getCellFormula());
                 break;
             default:
-                targetCell.setCellType(CellType.BLANK);
+                targetCell.setBlank();
                 break;
         }
     }
