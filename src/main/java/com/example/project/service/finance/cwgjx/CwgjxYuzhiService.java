@@ -14,7 +14,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * 财务工具箱 - 预支处理
- * 基于 yuzhi_frame.py 重构，含 7 条条件规则 + 温州长江汽车电子专属规则 + 默认费率
+ * 基于 yuzhi_frame.py 重构，含 7 条条件规则 + 公司专属规则（温州长江汽车电子/星航汽车/芜湖东信）+ 默认费率
  */
 @Service
 public class CwgjxYuzhiService {
@@ -79,11 +79,26 @@ public class CwgjxYuzhiService {
                     if (e == null) e = row.createCell(colE);
                     e.setCellValue(0);
                 }
-                // 温州长江汽车电子：民生银行不扣，其余统一 5 元（优先级最高，最后覆盖）
-                if (c.contains("温州长江汽车电子")) {
+                // 规则 2.1/2.2：温州长江汽车电子、星航汽车
+                // 民生银行不扣；驻厂/垫付不扣（全局规则已置0，此处不覆盖）；
+                // 其他银行：D≤500 扣5元，D>500 按1%扣（覆盖全局招行免扣）
+                boolean isGs = c.contains("温州长江汽车电子") || c.contains("星航汽车");
+                if (isGs) {
                     Cell e = row.getCell(colE);
                     if (e == null) e = row.createCell(colE);
-                    e.setCellValue(h.contains("民生银行") ? 0 : 5);
+                    if (h.contains("民生银行")) {
+                        e.setCellValue(0);
+                    } else if (!i.contains("驻厂") && !i.contains("垫付")) {
+                        double d = getDbl(row, colD);
+                        e.setCellValue(d <= 500 ? 5 : d * 0.01);
+                    }
+                }
+                // 规则 2.3：芜湖东信 - 招行/驻厂/垫付不扣（全局规则已置0）；其他银行扣5元
+                if (c.contains("芜湖东信") && !h.contains("招商银行")
+                        && !i.contains("驻厂") && !i.contains("垫付")) {
+                    Cell e = row.getCell(colE);
+                    if (e == null) e = row.createCell(colE);
+                    e.setCellValue(5);
                 }
             }
 
@@ -221,8 +236,8 @@ public class CwgjxYuzhiService {
                         for (int c : new int[]{3,4,5,6,7}) setStyle(row, c, yellow);
                     if (cVal.contains("中世"))
                         for (int c : new int[]{3,4,5,6,7}) setStyle(row, c, yellow);
-                    // 温州长江汽车电子 + 民生银行 -> D/E/F/G/H 列
-                    if (cVal.contains("温州长江汽车电子") && hVal.contains("民生银行"))
+                    // 温州长江汽车电子/星航汽车 + 民生银行 -> D/E/F/G/H 列
+                    if ((cVal.contains("温州长江汽车电子") || cVal.contains("星航汽车")) && hVal.contains("民生银行"))
                         for (int c : new int[]{3,4,5,6,7}) setStyle(row, c, yellow);
                 }
 
